@@ -116,3 +116,6 @@ body.landscape-mode .arrival-signal{min-height:clamp(23px,4vh,34px)}
 body.landscape-mode .bottom{line-height:1.3}
 body.landscape-mode button{margin-top:3px;padding:5px 14px}
 body.landscape-mode .source{margin-top:3px}
+
+/* Originalna crvena boja natpisa Wiener Linien. */
+.wiener-brand{color:#e30613;font-weight:800;}
