@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Polasci tramvaja O u Beču">
+  <meta name="description" content="Polasci tramvaja O u Beču u oba smera">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -14,16 +14,13 @@
   <main class="screen">
     <div class="topline"><span class="live-dot"></span><span>BEČ · WIENER LINIEN</span></div>
     <h1>TRAMVAJ <span>O</span></h1>
-    <div class="route">KÖLBLGASSE <span>→</span> BRUNO-MAREK-ALLEE</div>
+    <div class="route">KÖLBLGASSE · OBA SMERA</div>
     <div id="status" class="status">Učitavanje polazaka…</div>
-    <section id="departures" class="departures" aria-live="polite">
-      <div class="departure"><div class="number">—</div><div class="unit">MIN</div></div>
-      <div class="departure"><div class="number">—</div><div class="unit">MIN</div></div>
+    <section id="directions" class="directions" aria-live="polite">
+      <article class="direction"><h2>PRVI SMER</h2><div class="times"><div class="departure"><div class="number">—</div><div class="unit">MIN</div></div><div class="departure"><div class="number">—</div><div class="unit">MIN</div></div></div></article>
+      <article class="direction"><h2>DRUGI SMER</h2><div class="times"><div class="departure"><div class="number">—</div><div class="unit">MIN</div></div><div class="departure"><div class="number">—</div><div class="unit">MIN</div></div></div></article>
     </section>
-    <div class="bottom">
-      <div>OSVEŽAVANJE NA 20 SEKUNDI</div>
-      <div id="updated">ČEKA PODATKE</div>
-    </div>
+    <div class="bottom"><div>OSVEŽAVANJE NA 20 SEKUNDI</div><div id="updated">ČEKA PODATKE</div></div>
     <button id="refresh" type="button">OSVEŽI SADA</button>
     <p class="source">Podaci: Wiener Linien · Open Data</p>
   </main>
