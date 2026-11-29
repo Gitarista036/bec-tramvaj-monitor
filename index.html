@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Polasci tramvaja O u Beču">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <title>Tramvaj O — polasci</title>
+</head>
+<body>
+  <main class="screen">
+    <div class="topline"><span class="live-dot"></span><span>BEČ · WIENER LINIEN</span></div>
+    <h1>TRAMVAJ <span>O</span></h1>
+    <div class="route">KÖLBLGASSE <span>→</span> BRUNO-MAREK-ALLEE</div>
+    <div id="status" class="status">Učitavanje polazaka…</div>
+    <section id="departures" class="departures" aria-live="polite">
+      <div class="departure"><div class="number">—</div><div class="unit">MIN</div></div>
+      <div class="departure"><div class="number">—</div><div class="unit">MIN</div></div>
+    </section>
+    <div class="bottom">
+      <div>OSVEŽAVANJE NA 20 SEKUNDI</div>
+      <div id="updated">ČEKA PODATKE</div>
+    </div>
+    <button id="refresh" type="button">OSVEŽI SADA</button>
+    <p class="source">Podaci: Wiener Linien · Open Data</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
