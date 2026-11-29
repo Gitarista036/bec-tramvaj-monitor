@@ -44,3 +44,46 @@ button:active{background:#292929}button:disabled{opacity:.5}.source{font-size:10
   .line-title{font-size:10px}
   .direction h2{font-size:8px}
 }
+
+
+/* Dva naizmenicno blinkajuca kvadratica za dolazak tramvaja. */
+.arrival-signal{
+  width:100%;
+  min-height:clamp(65px,15vw,112px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+.signal-square{
+  display:block;
+  width:clamp(10px,2.8vw,16px);
+  height:clamp(10px,2.8vw,16px);
+  background:#f0192e;
+  border-radius:1px;
+  box-shadow:0 0 10px #f0192e80;
+  opacity:.12;
+}
+.signal-square-one{
+  transform:translateY(-5px);
+  animation:station-blink-one 1s steps(1,end) infinite;
+}
+.signal-square-two{
+  transform:translateY(5px);
+  animation:station-blink-two 1s steps(1,end) infinite;
+}
+@keyframes station-blink-one{
+  0%,49%{opacity:1}
+  50%,100%{opacity:.12}
+}
+@keyframes station-blink-two{
+  0%,49%{opacity:.12}
+  50%,100%{opacity:1}
+}
+@media(max-width:600px){
+  .arrival-signal{min-height:clamp(25px,7vw,34px);gap:6px}
+  .signal-square{width:7px;height:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .signal-square-one,.signal-square-two{animation:none;opacity:1}
+}
