@@ -37,16 +37,19 @@ export default async function handler(req,res){
     return merged.sort((a,b)=>a.destination.localeCompare(b.destination,"de"));
   };
   try{
-    const [oResults,line18Result]=await Promise.all([
+    const [oResults,line18Result,line71Result]=await Promise.all([
       Promise.allSettled([readLine({stopId:3445,lineName:"O"}),readLine({stopId:337,lineName:"O"})]),
-      Promise.allSettled([readLine({diva:60200300,lineName:"18"})])
+      Promise.allSettled([readLine({diva:60200300,lineName:"18"})]),
+      Promise.allSettled([readLine({diva:60201091,lineName:"71"})])
     ]);
     const oDirections=merge(oResults.filter(r=>r.status==="fulfilled").flatMap(r=>r.value));
     if(!oDirections.length)throw new Error("Nema dostupnih polazaka linije O za izabrana stajališta.");
     const line18Directions=merge(line18Result.filter(r=>r.status==="fulfilled").flatMap(r=>r.value));
+    const line71Directions=merge(line71Result.filter(r=>r.status==="fulfilled").flatMap(r=>r.value));
     res.status(200).json({lines:{
       O:{directions:oDirections},
-      "18":{directions:line18Directions}
-    },line18Error:line18Result[0].status==="rejected"?String(line18Result[0].reason?.message||line18Result[0].reason):null,source:"Wiener Linien"});
+      "18":{directions:line18Directions},
+      "71":{directions:line71Directions}
+    },line18Error:line18Result[0].status==="rejected"?String(line18Result[0].reason?.message||line18Result[0].reason):null,line71Error:line71Result[0].status==="rejected"?String(line71Result[0].reason?.message||line71Result[0].reason):null,source:"Wiener Linien"});
   }catch(error){res.status(502).json({error:"Nije moguće preuzeti podatke: "+error.message});}
 }
