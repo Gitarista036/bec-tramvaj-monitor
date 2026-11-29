@@ -5,7 +5,7 @@
 .live-dot{width:8px;height:8px;border-radius:50%;background:#e21b2d;box-shadow:0 0 12px #e21b2d}
 h1{font-size:clamp(40px,10vw,68px);letter-spacing:2px;margin:22px 0 5px;font-weight:900}h1 span{color:#ed1c2e}
 .route{font-size:12px;letter-spacing:1.6px;color:#aaa}.status{margin-top:24px;color:#888;font-size:12px;letter-spacing:1px;min-height:18px}
-.directions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}
+.line-section{width:100%;margin-top:8px}.line-title{font-size:15px;letter-spacing:1.5px;color:#eee;margin:14px 0 4px}.directions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
 .direction{min-width:0}.direction h2{font-size:clamp(11px,2.7vw,15px);letter-spacing:1px;color:#ddd;min-height:34px;margin:7px 0 10px;display:flex;align-items:center;justify-content:center}
 .times{display:grid;grid-template-columns:1fr;gap:9px}
 .departure{border:1px solid #252525;background:#0d0d0d;border-radius:12px;min-height:clamp(125px,25vh,185px);display:flex;flex-direction:column;justify-content:center;align-items:center}
