@@ -6,6 +6,7 @@ export default async function handler(req,res){
     const stopIds=[3445,337,7416,306,336,2013,2046,2500];
     const params=new URLSearchParams();
     for(const id of stopIds)params.append("stopId",String(id));
+    params.set("aArea","1");
     const response=await fetch("https://www.wienerlinien.at/ogd_realtime/monitor?"+params.toString(),{
       headers:{Accept:"application/json","Content-Type":"application/json"}
     });
