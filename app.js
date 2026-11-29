@@ -35,4 +35,4 @@ async function load(){
   finally{busy=false;refreshButton.disabled=false;}
 }
 refreshButton.addEventListener("click",load);load();setInterval(load,20000);
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(()=>{}));
