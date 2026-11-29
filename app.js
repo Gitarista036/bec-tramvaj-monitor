@@ -1,4 +1,3 @@
-const statusEl=document.getElementById("status");
 const refreshButton=document.getElementById("refresh");
 let busy=false;
 function render(containerId,directions){
@@ -29,9 +28,8 @@ async function load(){
     const line18=data.lines?.["18"]?.directions||[];
     render("directions-o",o);
     render("directions-18",line18);
-    statusEl.textContent="POLASCI UŽIVO · O I 18";
     document.getElementById("updated").textContent="AŽURIRANO "+new Date().toLocaleTimeString("sr-RS",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  }catch(error){statusEl.textContent="GREŠKA: "+error.message;document.getElementById("updated").textContent="PROVERI INTERNET";}
+  }catch(error){document.getElementById("updated").textContent="GREŠKA · PROVERI INTERNET";}
   finally{busy=false;refreshButton.disabled=false;}
 }
 refreshButton.addEventListener("click",load);load();setInterval(load,20000);
