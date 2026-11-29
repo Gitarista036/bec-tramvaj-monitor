@@ -1,10 +1,12 @@
 export default async function handler(req,res){
   res.setHeader("Cache-Control","no-store, max-age=0, must-revalidate");
   if(req.method!=="GET"){res.status(405).json({error:"Method not allowed"});return;}
-  const readLine=async({stopId,diva,lineName})=>{
+  const readLine=async({stopId,stopIds,diva,lineName})=>{
     const params=new URLSearchParams({activateTrafficInfo:"stoerunglang"});
-    if(stopId)params.set("stopId",String(stopId));
+    if(stopIds?.length)for(const id of stopIds)params.append("stopId",String(id));
+    else if(stopId)params.set("stopId",String(stopId));
     if(diva)params.set("diva",String(diva));
+    if(stopIds?.length||stopId)params.set("aArea","1");
     const response=await fetch("https://www.wienerlinien.at/ogd_realtime/monitor?"+params.toString(),{headers:{Accept:"application/json","Content-Type":"application/json"}});
     if(!response.ok)throw new Error("Wiener Linien API HTTP "+response.status+" for "+(stopId||diva));
     const payload=await response.json();
@@ -39,8 +41,8 @@ export default async function handler(req,res){
   try{
     const [oResults,line18Result,line71Result]=await Promise.all([
       Promise.allSettled([readLine({stopId:3445,lineName:"O"}),readLine({stopId:337,lineName:"O"})]),
-      Promise.allSettled([readLine({diva:60200300,lineName:"18"})]),
-      Promise.allSettled([readLine({diva:60201091,lineName:"71"})])
+      Promise.allSettled([readLine({stopId:7416,lineName:"18"})]),
+      Promise.allSettled([readLine({stopIds:[306,336,2013,2046,2500],lineName:"71"})])
     ]);
     const oDirections=merge(oResults.filter(r=>r.status==="fulfilled").flatMap(r=>r.value));
     if(!oDirections.length)throw new Error("Nema dostupnih polazaka linije O za izabrana stajališta.");
