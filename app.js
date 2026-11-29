@@ -20,9 +20,14 @@ function render(containerId,directions){
 }
 async function load(){
   if(busy)return;busy=true;refreshButton.disabled=true;
+  const status=document.getElementById("updated");
   try{
-    const response=await fetch("/api/monitor",{cache:"no-store"});
-    if(!response.ok)throw new Error("Server odgovara greškom ("+response.status+")");
+    const response=await fetch("/api/monitor?refresh="+Date.now(),{cache:"no-store"});
+    if(!response.ok){
+      let detail="HTTP "+response.status;
+      try{const body=await response.json();if(body.error)detail+=" · "+body.error;}catch{}
+      throw new Error(detail);
+    }
     const data=await response.json();if(data.error)throw new Error(data.error);
     const o=data.lines?.O?.directions||[];
     const line18=data.lines?.["18"]?.directions||[];
@@ -30,8 +35,12 @@ async function load(){
     render("directions-o",o);
     render("directions-18",line18);
     render("directions-71",line71);
-    document.getElementById("updated").textContent="AŽURIRANO "+new Date().toLocaleTimeString("sr-RS",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  }catch(error){document.getElementById("updated").textContent="GREŠKA · PROVERI INTERNET";}
+    const empty=[];
+    if(!o.length)empty.push("O");
+    if(!line18.length)empty.push("18"+(data.line18Error?" ("+data.line18Error+")":""));
+    if(!line71.length)empty.push("71"+(data.line71Error?" ("+data.line71Error+")":""));
+    status.textContent=empty.length?"NEMA PODATAKA: "+empty.join(", "):"AŽURIRANO "+new Date().toLocaleTimeString("sr-RS",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }catch(error){status.textContent="GREŠKA: "+String(error.message||error).slice(0,120);}
   finally{busy=false;refreshButton.disabled=false;}
 }
 refreshButton.addEventListener("click",load);load();setInterval(load,20000);
