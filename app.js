@@ -11,8 +11,20 @@ function render(containerId,directions){
     for(let j=0;j<2;j++){
       const item=direction?.departures?.[j];
       const card=document.createElement("div");card.className="departure";
-      const number=document.createElement("div");number.className="number";number.textContent=item?(item.countdown===0?"SAD":item.countdown):"—";
+      const number=document.createElement("div");
+      number.className="number";
       const unit=document.createElement("div");unit.className="unit";unit.textContent="MIN";
+      if(item&&item.countdown===0){
+        number.classList.add("arrival-signal");
+        number.setAttribute("role","img");
+        number.setAttribute("aria-label","Tramvaj stiže");
+        const first=document.createElement("span");first.className="signal-square signal-square-one";
+        const second=document.createElement("span");second.className="signal-square signal-square-two";
+        number.append(first,second);
+        unit.textContent="";
+      }else{
+        number.textContent=item?item.countdown:"—";
+      }
       card.append(number,unit);times.append(card);
     }
     article.append(heading,times);directionsEl.append(article);
