@@ -26,8 +26,10 @@ async function load(){
     const data=await response.json();if(data.error)throw new Error(data.error);
     const o=data.lines?.O?.directions||[];
     const line18=data.lines?.["18"]?.directions||[];
+    const line71=data.lines?.["71"]?.directions||[];
     render("directions-o",o);
     render("directions-18",line18);
+    render("directions-71",line71);
     document.getElementById("updated").textContent="AŽURIRANO "+new Date().toLocaleTimeString("sr-RS",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   }catch(error){document.getElementById("updated").textContent="GREŠKA · PROVERI INTERNET";}
   finally{busy=false;refreshButton.disabled=false;}
