@@ -57,3 +57,10 @@ async function load(){
 }
 refreshButton.addEventListener("click",load);load();setInterval(load,20000);
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(()=>{}));
+
+const rotateButton=document.getElementById("rotate-screen");
+rotateButton.addEventListener("click",()=>{
+  const horizontal=document.body.classList.toggle("landscape-mode");
+  rotateButton.textContent=horizontal?"VRATI USPRAVNO":"OKRENI VODORAVNO";
+  rotateButton.setAttribute("aria-pressed",String(horizontal));
+});
